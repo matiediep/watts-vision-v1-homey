@@ -1,0 +1,8 @@
+<p id="account-status"></p>
+<script>
+  const status = document.getElementById('account-status');
+  status.textContent = Homey.__('pair.checkingAccount');
+  Homey.emit('account_status')
+    .then(configured => Homey.showView(configured ? 'list_devices' : 'login_credentials'))
+    .catch(() => { status.textContent = Homey.__('pair.accountCheckFailed'); });
+</script>

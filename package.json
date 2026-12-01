@@ -1,0 +1,6 @@
+{
+  "name": "nl.tieleman.watts",
+  "version": "0.1.16",
+  "private": true,
+  "main": "app.js"
+}

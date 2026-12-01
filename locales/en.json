@@ -1,0 +1,43 @@
+{
+  "installation": "Watts installation",
+  "pair": {
+    "checkingAccount": "Checking the saved Watts Vision account…",
+    "accountCheckFailed": "Could not check your Watts Vision account. Open this pairing screen again to retry."
+  },
+  "gatewayWarning": "The Watts central unit has not contacted the cloud recently. The values shown may be out of date.",
+  "temperatureUnchangedWarning": "Watts has reported the same room temperature for at least 24 hours. Check whether this thermostat is still updating.",
+  "settings": {
+    "title": "Watts Vision V1",
+    "compatibility": "For the BT-CT02-RF central unit and other systems on the original Watts Vision cloud. For Vision Plus systems, use the official Watts app.",
+    "account": "Original Watts Vision account",
+    "username": "Email address",
+    "password": "Password",
+    "accountHint": "Use the same account as on smarthome.wattselectronics.com.",
+    "keepPassword": "Leave the password blank to keep the saved password.",
+    "polling": "Polling",
+    "interval": "Polling interval in minutes",
+    "intervalHint": "The default is 15 minutes. You can also refresh on the thermostat tile.",
+    "save": "Save",
+    "saving": "Saving settings…",
+    "saved": "Settings saved."
+  },
+  "errors": {
+    "configureAccount": "Enter your original Watts Vision account in the app settings first.",
+    "pollInterval": "Choose a polling interval of 1 to 1440 whole minutes.",
+    "credentials": "Check the email address and password for your original Watts Vision V1 account.",
+    "connection": "Could not reach Watts Vision. Please try again.",
+    "response": "Watts Vision did not accept the request or returned an unexpected response.",
+    "empty": "No compatible thermostats were found in this Watts Vision account.",
+    "missing": "This thermostat is no longer listed in Watts Vision.",
+    "range": "Choose a temperature between 5 and 35 °C.",
+    "mode": "Select Comfort, Eco or Frost protection before setting a temperature in this mode.",
+    "program": "Choose one of the available Watts program modes.",
+    "pending": "Watts is still applying the mode change. Try again in a moment.",
+    "target": "Watts has not reported the current target temperature.",
+    "boostDuration": "Choose a Boost duration between 5 and 1440 whole minutes.",
+    "holidayDates": "Choose a departure now or in the future and a return after departure.",
+    "installation": "Select a Watts installation with at least one paired thermostat.",
+    "gatewayOffline": "The Watts central unit has been offline for more than a minute. Try again when it is online.",
+    "holidayIncomplete": "Watts did not confirm all holiday changes. Check the schedule in Watts Vision and run the card again if needed."
+  }
+}

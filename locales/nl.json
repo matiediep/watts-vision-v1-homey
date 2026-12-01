@@ -1,0 +1,43 @@
+{
+  "installation": "Watts-installatie",
+  "pair": {
+    "checkingAccount": "Opgeslagen Watts Vision-account controleren…",
+    "accountCheckFailed": "Het Watts Vision-account kon niet worden gecontroleerd. Open dit koppelscherm opnieuw om het nog eens te proberen."
+  },
+  "gatewayWarning": "De Watts-centrale heeft geen recent contact met de cloud. De getoonde waarden kunnen verouderd zijn.",
+  "temperatureUnchangedWarning": "Watts meldt al minstens 24 uur dezelfde kamertemperatuur. Controleer of deze thermostaat nog wordt bijgewerkt.",
+  "settings": {
+    "title": "Watts Vision V1",
+    "compatibility": "Voor de BT-CT02-RF-centrale en andere systemen op de oorspronkelijke Watts Vision-cloud. Voor Vision Plus-systemen gebruik je de officiële Watts-app.",
+    "account": "Oorspronkelijk Watts Vision-account",
+    "username": "E-mailadres",
+    "password": "Wachtwoord",
+    "accountHint": "Gebruik hetzelfde account als op smarthome.wattselectronics.com.",
+    "keepPassword": "Laat het wachtwoord leeg om het opgeslagen wachtwoord te behouden.",
+    "polling": "Uitlezen",
+    "interval": "Pollinterval in minuten",
+    "intervalHint": "Standaard 15 minuten. Op de thermostaattegel kun je ook meteen opnieuw uitlezen.",
+    "save": "Opslaan",
+    "saving": "Instellingen opslaan…",
+    "saved": "Instellingen opgeslagen."
+  },
+  "errors": {
+    "configureAccount": "Vul eerst je oorspronkelijke Watts Vision-account in bij de app-instellingen.",
+    "pollInterval": "Kies een pollinterval van 1 tot 1440 hele minuten.",
+    "credentials": "Controleer het e-mailadres en wachtwoord van je oorspronkelijke Watts Vision V1-account.",
+    "connection": "Watts Vision is niet bereikbaar. Probeer het opnieuw.",
+    "response": "Watts Vision heeft het verzoek geweigerd of gaf een onverwacht antwoord.",
+    "empty": "Er zijn geen geschikte thermostaten gevonden in dit Watts Vision-account.",
+    "missing": "Deze thermostaat staat niet meer in Watts Vision.",
+    "range": "Kies een temperatuur tussen 5 en 35 °C.",
+    "mode": "Kies Comfort, Eco of Vorstbeveiliging om in deze stand een temperatuur in te stellen.",
+    "program": "Kies een van de beschikbare Watts-programmastanden.",
+    "pending": "Watts verwerkt de standwijziging nog. Probeer het zo opnieuw.",
+    "target": "Watts heeft de huidige doeltemperatuur nog niet doorgegeven.",
+    "boostDuration": "Kies een Boost-duur van 5 tot 1440 hele minuten.",
+    "holidayDates": "Kies een vertrek vanaf nu en een terugkomst na het vertrek.",
+    "installation": "Kies een Watts-installatie met minstens één gekoppelde thermostaat.",
+    "gatewayOffline": "De Watts-centrale heeft al meer dan een minuut geen verbinding. Probeer het opnieuw zodra die online is.",
+    "holidayIncomplete": "Watts heeft niet alle vakantiewijzigingen bevestigd. Controleer de planning in Watts Vision en voer de kaart zo nodig opnieuw uit."
+  }
+}

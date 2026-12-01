@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/homey.js" data-origin="settings"></script>
+</head>
+<body>
+  <header class="homey-header">
+    <h1 class="homey-title" data-i18n="settings.title"></h1>
+    <p class="homey-subtitle" data-i18n="settings.compatibility"></p>
+  </header>
+  <form id="configuration">
+    <fieldset class="homey-form-fieldset">
+      <legend class="homey-form-legend" data-i18n="settings.account"></legend>
+      <div class="homey-form-group">
+        <label class="homey-form-label" for="username" data-i18n="settings.username"></label>
+        <input class="homey-form-input" id="username" name="username" type="email" autocomplete="username">
+      </div>
+      <div class="homey-form-group">
+        <label class="homey-form-label" for="password" data-i18n="settings.password"></label>
+        <input class="homey-form-input" id="password" name="password" type="password" autocomplete="current-password"
+          aria-describedby="account-hint">
+      </div>
+      <p id="account-hint"></p>
+    </fieldset>
+    <fieldset class="homey-form-fieldset">
+      <legend class="homey-form-legend" data-i18n="settings.polling"></legend>
+      <div class="homey-form-group">
+        <label class="homey-form-label" for="poll-minutes" data-i18n="settings.interval"></label>
+        <input class="homey-form-input" id="poll-minutes" name="pollMinutes" type="number" min="1" max="1440"
+          step="1" value="15" required aria-describedby="interval-hint">
+      </div>
+      <p id="interval-hint" data-i18n="settings.intervalHint"></p>
+    </fieldset>
+    <button class="homey-button-primary-full" id="save" type="submit" disabled data-i18n="settings.save"></button>
+    <p id="status" role="status"></p>
+  </form>
+  <script>
+    function onHomeyReady(Homey) {
+      const form = document.getElementById('configuration');
+      const username = document.getElementById('username');
+      const password = document.getElementById('password');
+      const pollMinutes = document.getElementById('poll-minutes');
+      const save = document.getElementById('save');
+      const status = document.getElementById('status');
+      const accountHint = document.getElementById('account-hint');
+
+      function display(config) {
+        username.value = config.username;
+        password.value = '';
+        pollMinutes.value = config.pollMinutes;
+        accountHint.textContent = Homey.__(config.hasPassword ? 'settings.keepPassword' : 'settings.accountHint');
+      }
+
+      Homey.api('GET', '/configuration', null, (error, config) => {
+        if (error) status.textContent = error.message || String(error);
+        else {
+          display(config);
+          save.disabled = false;
+        }
+        Homey.ready();
+      });
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        save.disabled = true;
+        status.textContent = Homey.__('settings.saving');
+        Homey.api('PUT', '/configuration', {
+          username: username.value,
+          password: password.value,
+          pollMinutes: pollMinutes.valueAsNumber,
+        }, (error, config) => {
+          save.disabled = false;
+          if (error) {
+            status.textContent = error.message || String(error);
+            return;
+          }
+          display(config);
+          status.textContent = Homey.__('settings.saved');
+        });
+      });
+    }
+  </script>
+</body>
+</html>

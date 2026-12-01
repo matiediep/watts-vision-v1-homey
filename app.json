@@ -1,0 +1,501 @@
+{
+  "id": "nl.tieleman.watts",
+  "version": "0.1.16",
+  "compatibility": ">=12.0.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "platforms": ["local"],
+  "name": { "en": "Watts Vision V1", "nl": "Watts Vision V1" },
+  "description": {
+    "en": "Control your heating through the original BT-CT02-RF central unit.",
+    "nl": "Regel je verwarming via de oorspronkelijke BT-CT02-RF-centrale."
+  },
+  "category": ["climate"],
+  "brandColor": "#006EAF",
+  "images": {
+    "small": "/assets/images/small.jpg",
+    "large": "/assets/images/large.jpg",
+    "xlarge": "/assets/images/xlarge.jpg"
+  },
+  "author": { "name": "Mathijs Tieleman" },
+  "support": "mailto:info@tielemanbeheer.nl",
+  "permissions": [],
+  "api": {
+    "getConfiguration": { "method": "GET", "path": "/configuration" },
+    "saveConfiguration": { "method": "PUT", "path": "/configuration" }
+  },
+  "capabilities": {
+    "watts_activity": {
+      "type": "enum",
+      "title": { "en": "Heating status", "nl": "Verwarmingsstatus" },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "values": [
+        { "id": "heating", "title": { "en": "Heating", "nl": "Aan het verwarmen" } },
+        { "id": "cooling", "title": { "en": "Cooling", "nl": "Aan het koelen" } },
+        { "id": "idle", "title": { "en": "No demand", "nl": "Geen warmtevraag" } }
+      ]
+    },
+    "watts_refresh": {
+      "type": "boolean",
+      "title": { "en": "Read again", "nl": "Opnieuw uitlezen" },
+      "getable": false,
+      "setable": true,
+      "uiComponent": "button"
+    },
+    "watts_program_mode": {
+      "type": "enum",
+      "title": { "en": "Program mode", "nl": "Programmastand" },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "values": [
+        { "id": "comfort", "title": { "en": "Comfort", "nl": "Comfort" } },
+        { "id": "schedule", "title": { "en": "Week schedule", "nl": "Weekprogramma" } },
+        { "id": "eco", "title": { "en": "Eco", "nl": "Eco" } },
+        { "id": "defrost", "title": { "en": "Frost protection", "nl": "Vorstbeveiliging" } },
+        { "id": "off", "title": { "en": "Off", "nl": "Uit" } }
+      ]
+    }
+  },
+  "flow": {
+    "actions": [
+      {
+        "id": "set_holiday",
+        "title": {
+          "en": "Plan Watts holiday",
+          "nl": "Plan Watts-vakantie"
+        },
+        "titleFormatted": {
+          "en": "Plan Watts holiday from [[departure_date]] [[departure_time]] to [[return_date]] [[return_time]] in [[mode]] on [[installation]]",
+          "nl": "Plan Watts-vakantie van [[departure_date]] [[departure_time]] tot [[return_date]] [[return_time]] in [[mode]] op [[installation]]"
+        },
+        "hint": {
+          "en": "Leave the installation blank if you have only one. Watts handles departure and return.",
+          "nl": "Laat de installatie leeg als je er één hebt. Watts regelt het vertrek en de terugkomst."
+        },
+        "args": [
+          {
+            "name": "departure_date",
+            "type": "date",
+            "title": {
+              "en": "Departure date",
+              "nl": "Vertrekdatum"
+            }
+          },
+          {
+            "name": "departure_time",
+            "type": "time",
+            "title": {
+              "en": "Departure time",
+              "nl": "Vertrektijd"
+            }
+          },
+          {
+            "name": "return_date",
+            "type": "date",
+            "title": {
+              "en": "Return date",
+              "nl": "Terugkeerdatum"
+            }
+          },
+          {
+            "name": "return_time",
+            "type": "time",
+            "title": {
+              "en": "Return time",
+              "nl": "Terugkeertijd"
+            }
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "nl": "Stand"
+            },
+            "values": [
+              {
+                "id": "comfort",
+                "label": {
+                  "en": "Comfort",
+                  "nl": "Comfort"
+                }
+              },
+              {
+                "id": "schedule",
+                "label": {
+                  "en": "Week schedule",
+                  "nl": "Weekprogramma"
+                }
+              },
+              {
+                "id": "eco",
+                "label": {
+                  "en": "Eco",
+                  "nl": "Eco"
+                }
+              },
+              {
+                "id": "defrost",
+                "label": {
+                  "en": "Frost protection",
+                  "nl": "Vorstbeveiliging"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit"
+                }
+              }
+            ]
+          },
+          {
+            "name": "installation",
+            "type": "autocomplete",
+            "required": false,
+            "title": {
+              "en": "Watts installation",
+              "nl": "Watts-installatie"
+            }
+          }
+        ]
+      },
+      {
+        "id": "cancel_holiday",
+        "title": {
+          "en": "End Watts holiday",
+          "nl": "Beëindig Watts-vakantie"
+        },
+        "titleFormatted": {
+          "en": "End Watts holiday on [[installation]]",
+          "nl": "Beëindig Watts-vakantie op [[installation]]"
+        },
+        "hint": {
+          "en": "Cancels a planned or active holiday. Select the installation if you have more than one.",
+          "nl": "Annuleert een geplande of actieve vakantie. Kies de installatie als je er meer dan één hebt."
+        },
+        "args": [
+          {
+            "name": "installation",
+            "type": "autocomplete",
+            "required": false,
+            "title": {
+              "en": "Watts installation",
+              "nl": "Watts-installatie"
+            }
+          }
+        ]
+      },
+      {
+        "id": "adjust_temperature",
+        "title": {
+          "en": "Adjust the target temperature",
+          "nl": "Verhoog of verlaag de doeltemperatuur"
+        },
+        "titleFormatted": {
+          "en": "Adjust the target temperature by [[degrees]] °C",
+          "nl": "Wijzig de doeltemperatuur met [[degrees]] °C"
+        },
+        "hint": {
+          "en": "Use a positive number to increase and a negative number to decrease the target.",
+          "nl": "Gebruik een positief getal voor hoger en een negatief getal voor lager."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=thermostat"
+          },
+          {
+            "name": "degrees",
+            "type": "number",
+            "min": -30,
+            "max": 30,
+            "step": 0.5,
+            "title": {
+              "en": "Change in °C",
+              "nl": "Verschil in °C"
+            }
+          }
+        ]
+      },
+      {
+        "id": "set_program_mode",
+        "title": {
+          "en": "Set the Watts mode",
+          "nl": "Stel de Watts-stand in"
+        },
+        "titleFormatted": {
+          "en": "Set the Watts mode to [[mode]]",
+          "nl": "Zet de Watts-stand op [[mode]]"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=thermostat"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "nl": "Stand"
+            },
+            "values": [
+              {
+                "id": "comfort",
+                "label": {
+                  "en": "Comfort",
+                  "nl": "Comfort"
+                }
+              },
+              {
+                "id": "schedule",
+                "label": {
+                  "en": "Week schedule",
+                  "nl": "Weekprogramma"
+                }
+              },
+              {
+                "id": "eco",
+                "label": {
+                  "en": "Eco",
+                  "nl": "Eco"
+                }
+              },
+              {
+                "id": "defrost",
+                "label": {
+                  "en": "Frost protection",
+                  "nl": "Vorstbeveiliging"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "start_boost",
+        "title": {
+          "en": "Start Watts Boost",
+          "nl": "Start Watts Boost"
+        },
+        "titleFormatted": {
+          "en": "Start Boost at [[temperature]] °C for [[minutes]] minutes",
+          "nl": "Start Boost op [[temperature]] °C voor [[minutes]] minuten"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=thermostat"
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "min": 5,
+            "max": 35,
+            "step": 0.5,
+            "title": {
+              "en": "Temperature in °C",
+              "nl": "Temperatuur in °C"
+            }
+          },
+          {
+            "name": "minutes",
+            "type": "number",
+            "min": 5,
+            "max": 1440,
+            "step": 1,
+            "title": {
+              "en": "Duration in minutes",
+              "nl": "Duur in minuten"
+            }
+          }
+        ]
+      },
+      {
+        "id": "stop_boost",
+        "title": {
+          "en": "Stop Watts Boost",
+          "nl": "Stop Watts Boost"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=thermostat"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "program_mode_is",
+        "title": {
+          "en": "The Watts mode !{{is|is not}}",
+          "nl": "De Watts-stand !{{is|is niet}}"
+        },
+        "titleFormatted": {
+          "en": "The Watts mode !{{is|is not}} [[mode]]",
+          "nl": "De Watts-stand !{{is|is niet}} [[mode]]"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=thermostat"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "title": {
+              "en": "Mode",
+              "nl": "Stand"
+            },
+            "values": [
+              {
+                "id": "comfort",
+                "label": {
+                  "en": "Comfort",
+                  "nl": "Comfort"
+                }
+              },
+              {
+                "id": "schedule",
+                "label": {
+                  "en": "Week schedule",
+                  "nl": "Weekprogramma"
+                }
+              },
+              {
+                "id": "eco",
+                "label": {
+                  "en": "Eco",
+                  "nl": "Eco"
+                }
+              },
+              {
+                "id": "defrost",
+                "label": {
+                  "en": "Frost protection",
+                  "nl": "Vorstbeveiliging"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "id": "watts_heating_started",
+        "title": { "en": "Heating started", "nl": "De verwarming gaat aan" },
+        "args": [{ "name": "device", "type": "device", "filter": "driver_id=thermostat" }]
+      },
+      {
+        "id": "watts_heating_stopped",
+        "title": { "en": "Heating stopped", "nl": "De verwarming gaat uit" },
+        "args": [{ "name": "device", "type": "device", "filter": "driver_id=thermostat" }]
+      },
+      {
+        "id": "watts_thermostat_unavailable",
+        "title": { "en": "The thermostat became unavailable", "nl": "De thermostaat wordt onbereikbaar" },
+        "args": [{ "name": "device", "type": "device", "filter": "driver_id=thermostat" }],
+        "tokens": [{
+          "name": "reason",
+          "type": "string",
+          "title": { "en": "Reason", "nl": "Reden" }
+        }]
+      },
+      {
+        "id": "watts_temperature_unchanged",
+        "title": { "en": "The temperature stayed the same for 24 hours", "nl": "De temperatuur blijft 24 uur gelijk" },
+        "args": [{ "name": "device", "type": "device", "filter": "driver_id=thermostat" }],
+        "tokens": [{
+          "name": "temperature",
+          "type": "number",
+          "title": { "en": "Temperature (°C)", "nl": "Temperatuur (°C)" }
+        }]
+      },
+      {
+        "id": "watts_program_mode_changed",
+        "title": {
+          "en": "The Watts mode changed",
+          "nl": "De Watts-stand is gewijzigd"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=thermostat"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "watts_program_mode",
+            "type": "string",
+            "title": {
+              "en": "Mode",
+              "nl": "Stand"
+            },
+            "example": {
+              "en": "Eco",
+              "nl": "Eco"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [{
+    "id": "thermostat",
+    "name": { "en": "Watts Vision V1 Thermostat", "nl": "Watts Vision V1-thermostaat" },
+    "class": "thermostat",
+    "images": {
+      "small": "/drivers/thermostat/assets/images/small.jpg",
+      "large": "/drivers/thermostat/assets/images/large.jpg",
+      "xlarge": "/drivers/thermostat/assets/images/xlarge.jpg"
+    },
+    "platforms": ["local"],
+    "connectivity": ["cloud"],
+    "energy": { "batteries": ["AAA", "AAA"] },
+    "capabilities": ["measure_temperature", "target_temperature", "watts_program_mode", "watts_activity", "alarm_battery", "watts_refresh"],
+    "capabilitiesOptions": {
+      "target_temperature": { "min": 5, "max": 35, "step": 0.5 }
+    },
+    "pair": [
+      { "id": "account" },
+      {
+        "id": "login_credentials",
+        "template": "login_credentials",
+        "options": {
+          "title": { "en": "Sign in with your original Watts Vision V1 account", "nl": "Log in met je oorspronkelijke Watts Vision V1-account" },
+          "usernameLabel": { "en": "Email address", "nl": "E-mailadres" },
+          "passwordLabel": { "en": "Password", "nl": "Wachtwoord" }
+        }
+      },
+      { "id": "list_devices", "template": "list_devices", "navigation": { "next": "add_devices" } },
+      { "id": "add_devices", "template": "add_devices" }
+    ]
+  }]
+}
