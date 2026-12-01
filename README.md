@@ -12,7 +12,9 @@ Control the room thermostats connected to a Watts BT-CT02-RF central unit from H
 
 ## Installation
 
-The [Homey Test page](https://homey.app/a/nl.tieleman.watts/test/) shows the availability of the Homey test build. To install the source release manually, download the ZIP from [GitHub Releases](https://github.com/matiediep/watts-vision-v1-homey/releases), extract it, and open a terminal in the extracted folder. With Node.js and npm installed, run:
+[Download Watts Vision V1 v0.1.17 as a ZIP](https://github.com/matiediep/watts-vision-v1-homey/releases/download/v0.1.17/watts-vision-v1-homey-v0.1.17.zip). Find release notes and earlier downloads on [GitHub Releases](https://github.com/matiediep/watts-vision-v1-homey/releases). The [Homey Test page](https://homey.app/a/nl.tieleman.watts/test/) shows which version is available through Homey.
+
+To install the GitHub release manually, extract the ZIP and open a terminal in the extracted folder. With Node.js and npm installed, run:
 
 ```sh
 npx --yes homey login
@@ -41,3 +43,9 @@ Homey detects changes during polling. An unchanged temperature is a prompt to ch
 The app connects directly to Watts over HTTPS. It uses your password during sign-in and keeps the email address and a renewable Watts session on Homey. If Watts expires or revokes the session, sign in again in the app settings. On upgrade from a version that stored passwords, the app removes the old password after verifying the replacement session for the paired installation. The repository includes the [English store listing](README.txt), its [Dutch localization](README.nl.txt), and the [submission background and review instructions](ATHOM-REVIEW.md).
 
 This is a community integration. For support, contact [info@tielemanbeheer.nl](mailto:info@tielemanbeheer.nl) or open a [GitHub issue](https://github.com/matiediep/watts-vision-v1-homey/issues). Include your Homey model, Watts central unit model, firmware version, and any relevant error message. Keep account credentials out of issue reports.
+
+## Maintenance and releases
+
+For every change, check whether the GitHub README, installation instructions, release notes, or Homey store and review texts need to be updated. Check the version numbers and links in any affected text.
+
+Before tagging a release, make sure the app manifest, package metadata, changelog, tag, ZIP filename, and README download link all refer to the same version. After publication, open the GitHub release page and download the ZIP using the README link. Check the Homey Test link separately if the change affects the Homey release.
