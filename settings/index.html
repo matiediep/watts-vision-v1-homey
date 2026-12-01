@@ -50,7 +50,7 @@
         username.value = config.username;
         password.value = '';
         pollMinutes.value = config.pollMinutes;
-        accountHint.textContent = Homey.__(config.hasPassword ? 'settings.keepPassword' : 'settings.accountHint');
+        accountHint.textContent = Homey.__(config.connected ? 'settings.keepSession' : 'settings.accountHint');
       }
 
       Homey.api('GET', '/configuration', null, (error, config) => {
@@ -72,6 +72,7 @@
           pollMinutes: pollMinutes.valueAsNumber,
         }, (error, config) => {
           save.disabled = false;
+          password.value = '';
           if (error) {
             status.textContent = error.message || String(error);
             return;

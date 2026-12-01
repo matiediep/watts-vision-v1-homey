@@ -1,5 +1,9 @@
 {
   "0.1.16": {
     "en": "First release for legacy Watts Vision V1 systems with the BT-CT02-RF: room thermostat control, holiday scheduling and Flow alerts."
+  },
+  "0.1.17": {
+    "en": "Homey now uses a renewable Watts session after sign-in and migrates previously stored passwords after successful authentication.",
+    "nl": "Homey gebruikt na het inloggen een vernieuwbare Watts-sessie en ruimt eerder opgeslagen wachtwoorden op zodra de overstap is gelukt."
   }
 }

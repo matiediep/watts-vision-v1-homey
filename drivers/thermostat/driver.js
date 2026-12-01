@@ -25,24 +25,32 @@ module.exports = class WattsThermostatDriver extends Homey.Driver {
     this.homey.clearInterval(this.pollTimer);
   }
 
-  getClient(credentials) {
-    const key = JSON.stringify([credentials.username, credentials.password]);
-    if (!this.accounts.has(key)) this.accounts.set(key, new WattsClient(credentials));
-    return this.accounts.get(key);
+  rememberClient(client) {
+    client.onRefreshToken = (expected, token) => this.homey.app.updateRefreshToken(client.username, expected, token);
+    this.accounts.set(client.username, client);
+    return client;
+  }
+
+  getClient(session) {
+    if (!session.refreshToken) throw new WattsError('reauthenticate');
+    const client = this.accounts.get(session.username);
+    return client?.refreshToken === session.refreshToken
+      ? client
+      : this.rememberClient(new WattsClient(session.username, session.refreshToken));
   }
 
   async onPair(session) {
     session.setHandler('account_status', async () =>
-      Boolean(this.homey.app.getConfiguration().credentials));
+      Boolean(this.homey.app.getPrimarySession()?.refreshToken));
     session.setHandler('login', async credentials => {
       await this.homey.app.saveConfiguration(credentials ?? {}, { firstPairing: true });
       return true;
     });
     session.setHandler('list_devices', async () => {
       try {
-        const { credentials } = this.homey.app.getConfiguration();
-        if (!credentials) throw new WattsError('configureAccount');
-        const client = this.getClient(credentials);
+        const account = this.homey.app.getPrimarySession();
+        if (!account) throw new WattsError('configureAccount');
+        const client = this.getClient(account);
         const homes = await client.listHomes();
         const devices = [];
         for (const home of homes) {
@@ -50,7 +58,7 @@ module.exports = class WattsThermostatDriver extends Homey.Driver {
           devices.push(...thermostats.map(device => ({
             name: homes.length > 1 && home.name ? `${home.name} · ${device.name}` : device.name,
             data: { id: JSON.stringify([home.id, device.id]), homeId: home.id, deviceId: device.id },
-            store: { homeName: home.name, accountUsername: credentials.username },
+            store: { homeName: home.name },
           })));
         }
         if (!devices.length) throw new WattsError('empty');

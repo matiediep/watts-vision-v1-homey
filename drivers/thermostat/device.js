@@ -1,7 +1,7 @@
 'use strict';
 
 const Homey = require('homey');
-const { PROGRAM_MODE, WattsError } = require('../../lib/watts');
+const { PROGRAM_MODE } = require('../../lib/watts');
 const BATTERY_ALARM = 'alarm_battery';
 const REFRESH = 'watts_refresh';
 const ACTIVITY = 'watts_activity';
@@ -27,7 +27,8 @@ module.exports = class WattsThermostat extends Homey.Device {
       await this.refresh();
     });
     this.registerCapabilityListener(PROGRAM_MODE, value => this.enqueueWrite(async () => {
-      await this.getWattsClient().setProgramMode(homeId, deviceId, value);
+      const client = await this.getWattsClient();
+      await client.setProgramMode(homeId, deviceId, value);
       this.requestedProgramMode = value;
       this.programModeDeadline = Date.now() + PROGRAM_CONFIRM_MS;
     }));
@@ -36,17 +37,8 @@ module.exports = class WattsThermostat extends Homey.Device {
     await this.refresh().catch(error => this.error(error.message));
   }
 
-  getCredentials() {
-    const { credentials, homeIds } = this.homey.app.getConfiguration();
-    if (credentials && (homeIds?.includes(this.getData().homeId) ||
-      credentials.username === this.getStoreValue('accountUsername'))) return credentials;
-    return this.getStoreValue('credentials');
-  }
-
   getWattsClient() {
-    const credentials = this.getCredentials();
-    if (!credentials) throw new WattsError('configureAccount');
-    return this.driver.getClient(credentials);
+    return this.homey.app.getDeviceClient(this);
   }
 
   async refresh() {
@@ -63,7 +55,7 @@ module.exports = class WattsThermostat extends Homey.Device {
     let connection;
     let temperatureUnchanged;
     try {
-      const client = this.getWattsClient();
+      const client = await this.getWattsClient();
       connection = client.isGatewayOffline(homeId).catch(() => null);
       const device = await client.getThermostat(homeId, deviceId);
       if (this.deleted || latestWrite !== this.writeQueue) return;
@@ -149,25 +141,28 @@ module.exports = class WattsThermostat extends Homey.Device {
   }
 
   changeTemperature(value, relative = false) {
-    return this.enqueueWrite(() => {
+    return this.enqueueWrite(async () => {
       const { homeId, deviceId } = this.getData();
       const expectedProgramMode = Date.now() < this.programModeDeadline ? this.requestedProgramMode : null;
-      return this.getWattsClient().setTemperature(homeId, deviceId, value, { relative, expectedProgramMode });
+      const client = await this.getWattsClient();
+      return client.setTemperature(homeId, deviceId, value, { relative, expectedProgramMode });
     });
   }
 
   startBoost(temperature, minutes) {
     return this.enqueueWrite(async () => {
       const { homeId, deviceId } = this.getData();
-      await this.getWattsClient().startBoost(homeId, deviceId, temperature, minutes);
+      const client = await this.getWattsClient();
+      await client.startBoost(homeId, deviceId, temperature, minutes);
       this.programModeDeadline = 0;
     });
   }
 
   stopBoost() {
-    return this.enqueueWrite(() => {
+    return this.enqueueWrite(async () => {
       const { homeId, deviceId } = this.getData();
-      return this.getWattsClient().stopBoost(homeId, deviceId);
+      const client = await this.getWattsClient();
+      return client.stopBoost(homeId, deviceId);
     });
   }
 

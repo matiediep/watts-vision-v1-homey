@@ -38,6 +38,6 @@ Homey detects changes during polling. An unchanged temperature is a prompt to ch
 
 ## Project and support
 
-The Homey app connects directly to the Watts cloud over HTTPS and stores the original account in the app settings on Homey. The repository includes the [English store listing](README.txt), its [Dutch localization](README.nl.txt), and the [submission background and review instructions](ATHOM-REVIEW.md).
+The app connects directly to Watts over HTTPS. It uses your password during sign-in and keeps the email address and a renewable Watts session on Homey. If Watts expires or revokes the session, sign in again in the app settings. On upgrade from a version that stored passwords, the app removes the old password after verifying the replacement session for the paired installation. The repository includes the [English store listing](README.txt), its [Dutch localization](README.nl.txt), and the [submission background and review instructions](ATHOM-REVIEW.md).
 
 This is a community integration. For support, contact [info@tielemanbeheer.nl](mailto:info@tielemanbeheer.nl) or open a [GitHub issue](https://github.com/matiediep/watts-vision-v1-homey/issues). Include your Homey model, Watts central unit model, firmware version, and any relevant error message. Keep account credentials out of issue reports.
